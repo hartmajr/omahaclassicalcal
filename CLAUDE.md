@@ -107,6 +107,10 @@ though it does upsert fetched events into `events.db`.
   `debug-samples` artifact (7 days; download needs a GitHub sign-in), and
   it stops at the first page with no event links. Read the next run's
   diagnostics before touching the selectors.
+  **2026-11-23: 403 again** on the first page, so the diagnostics are
+  empty. The 11-16 pass was a one-off, not a change of policy, and the
+  selectors are still untested against live HTML. Read the diagnostics
+  again whenever a run does get through.
 - **Lied Center: liedcenter.org is off limits; read from UNL Events since
   2026-11-10.** From 2026-10-26 every liedcenter.org URL, robots.txt
   included, answered our client with a Cloudflare 403 "Just a moment..."
