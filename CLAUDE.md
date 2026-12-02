@@ -15,6 +15,7 @@ python main.py --only vesper               # one adapter, diagnostic, writes not
 python scripts/check_robots.py             # are we allowed to fetch these?
 python scripts/check_secrets.py            # before making the repo public
 python tests/test_robots.py
+python tests/test_classify.py
 ```
 
 Windows: use `py -m pip install -r requirements.txt` and `py main.py`.
@@ -182,11 +183,6 @@ though it does upsert fetched events into `events.db`.
   case it recurs. If it does: a 403 to our client means ask, don't
   disguise; a timeout of the pair on the runners means try spacing the two
   fetches apart, not lengthening the timeout.
-- **Possible NWS/UNO duplicate on 2026-12-06.** NWS's December concert is
-  joint with the UNO University Band. If UNO's calendar lists it, the venues
-  are compatible for dedupe, but the copies merge only if UNO's title
-  contains or resembles "Nebraska Wind Symphony". Check the In Omaha list
-  once UNO posts December.
 - **Deploy**: done 2026-09-01 (see State above). Nothing left to configure;
   the daily schedule keeps it fresh.
 - **In Lincoln looks thin** (9 of 19 collected events classified classical).
@@ -212,7 +208,13 @@ though it does upsert fetched events into `events.db`.
   rules first, then composer/keyword signals, then hard and soft vetoes.
   Real data has repeatedly exposed gaps (Carmina Burana filed under a pops
   series; a jazz night reaching the classical feed because the adapter
-  discarded its genre tags; contemporary-classical composers missing). When
-  adding a source, check its verdicts against the published list.
+  discarded its genre tags; contemporary-classical composers missing;
+  UNO recitals of Bach and Haydn vetoed by "rock"/"jazz" in the performer's
+  bio). Since 2026-12-01 a veto found only past a description's first
+  paragraph is overruled when that paragraph names a composer, and venue
+  names like "Strauss Performing Arts Center" are blanked before matching.
+  `tests/test_classify.py` holds the real-data cases; add one when you fix
+  a verdict. When adding a source, check its verdicts against the published
+  list.
 - **Cross-platform dates**: use `dateformat.fmt`, not `%-d`/`%-I`, which
   break on Windows.

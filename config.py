@@ -116,6 +116,12 @@ COMPOSER_KEYWORDS = {
 CLASSICAL_WORKS = {"carmina burana"}
 COMPOSER_KEYWORDS |= CLASSICAL_WORKS
 
+# Venue names containing a composer's surname, blanked out of descriptions
+# before matching (lowercase). Every UNO blurb names the Strauss Performing
+# Arts Center, so "strauss" was a composer match on all of them, jazz nights
+# included (found 2026-12-01).
+VENUES_WITH_COMPOSER_NAMES = {"strauss performing arts center"}
+
 # Instrument/form keywords -- positive signal (cannot rescue SOFT categories).
 CLASSICAL_KEYWORDS = {
     "classical", "symphony", "orchestra", "orchestral", "chamber", "recital",

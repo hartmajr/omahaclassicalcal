@@ -44,6 +44,7 @@ from config import (
     SOFT_NON_CLASSICAL_CATEGORIES,
     SOFT_NON_CLASSICAL_KEYWORDS,
     SOURCE_PRIORITY,
+    VENUES_WITH_COMPOSER_NAMES,
 )
 from models import Event, _slug
 
@@ -148,9 +149,38 @@ def _has_any(keywords: set[str], haystack: str) -> bool:
     return _pattern(frozenset(keywords)).search(haystack) is not None
 
 
+def _lede(description: str) -> str:
+    """The description's first non-blank paragraph.
+
+    Later paragraphs are usually performer bios, which list every ensemble
+    a musician has played in: live data 2026-11-30 vetoed UNO senior
+    recitals of Bach/Elgar and Tartini/Haydn for a bio's "UNO Rock
+    Ensemble" and "jazz bands", and a voice recital for "the Gallery 1516
+    concert series". So a veto found only past the lede is overruled when
+    the lede names a composer -- the program outranks the bio. It is not
+    simply ignored: a graduate recital of Charlie Parker and The Toadies
+    says "jazz pianist" only in its bio. Single-paragraph blurbs are
+    unaffected -- their lede is all of them.
+    """
+    for para in re.split(r"\n\s*\n", description):
+        if para.strip():
+            return para
+    return ""
+
+
 def _is_classical(ev: Event) -> bool:
     cat = (ev.category or "").strip()
-    haystack = f"{ev.title} {ev.category or ''} {ev.description or ''}".lower()
+    desc = (ev.description or "").lower()
+    # A hall's name is not a program note: every UNO blurb names the Strauss
+    # Performing Arts Center, which otherwise counts as a composer match.
+    for venue in VENUES_WITH_COMPOSER_NAMES:
+        desc = desc.replace(venue, " ")
+    head = f"{ev.title} {ev.category or ''}".lower()
+    haystack = f"{head} {desc}"
+    lede = f"{head} {_lede(desc)}"
+    # Vetoes read the whole text unless the lede names a composer; then only
+    # the lede (see _lede).
+    veto_text = lede if _has_any(COMPOSER_KEYWORDS, lede) else haystack
     has_composer = _has_any(COMPOSER_KEYWORDS, haystack)
     has_classical_kw = _has_any(CLASSICAL_KEYWORDS, haystack)
 
@@ -164,11 +194,11 @@ def _is_classical(ev: Event) -> bool:
     #    words can't rescue here -- every LIVE blurb says "Symphony".
     if cat in SOFT_NON_CLASSICAL_CATEGORIES.get(ev.source, set()):
         return has_composer
-    # 3. Firm keyword vetoes.
-    if _has_any(NON_CLASSICAL_KEYWORDS, haystack):
+    # 3. Firm keyword vetoes (bios excepted when the lede names a composer).
+    if _has_any(NON_CLASSICAL_KEYWORDS, veto_text):
         return False
     # 4. Soft keyword vetoes, rescuable by any classical signal.
-    if _has_any(SOFT_NON_CLASSICAL_KEYWORDS, haystack) and not has_classical_kw:
+    if _has_any(SOFT_NON_CLASSICAL_KEYWORDS, veto_text) and not has_classical_kw:
         return False
     # 5. Positive signal.
     if has_classical_kw:

@@ -43,6 +43,9 @@ jobs:
       - name: Test robots logic
         run: python tests/test_robots.py
 
+      - name: Test classifier
+        run: python tests/test_classify.py
+
       - name: Preflight - robots.txt
         run: python scripts/check_robots.py
 
