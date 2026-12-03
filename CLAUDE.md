@@ -16,6 +16,7 @@ python scripts/check_robots.py             # are we allowed to fetch these?
 python scripts/check_secrets.py            # before making the repo public
 python tests/test_robots.py
 python tests/test_classify.py
+python tests/test_keycheck.py
 ```
 
 Windows: use `py -m pip install -r requirements.txt` and `py main.py`.
@@ -67,7 +68,12 @@ https://hartmajr.github.io/omahaclassicalcal/ (repo
 The workflow commits `events.db`, the LLM caches, and `public/` back to
 the repo each run. Each run also publishes `public/status.json` (per-source
 counts or error strings) — check https://hartmajr.github.io/omahaclassicalcal/status.json
-after a run instead of digging through Actions logs. Transient fetch
+after a run instead of digging through Actions logs. Since 2026-12-02 it
+also carries `anthropic_key` (`keycheck.py`): a free request each live run
+asking whether the key still authenticates, because the LLM sources are
+cached and a dead key would otherwise hide until a page changed.
+`rejected` means rotate the secret; the other values and the steps are in
+`docs/DEVELOPMENT.md` ("Is the key still good?"). Transient fetch
 failures on GitHub's runners are real (2 of the first 4 runs lost a
 source); `Adapter._get` retries them with backoff, never a 403. The Broadcasts channel + World Concert Hall source
 were retired 2026-09-01 when the build went weekly (same-day broadcast

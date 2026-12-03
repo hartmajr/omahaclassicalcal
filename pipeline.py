@@ -25,6 +25,7 @@ from adapters.symphony import SymphonyAdapter
 from adapters.vesper import VesperAdapter
 from adapters.world_concert_hall import WorldConcertHallAdapter  # noqa: F401 (retired source, see SOURCES)
 from config import CHANNELS
+from keycheck import check_anthropic_key
 from normalize import classify, dedupe
 from publish.ics import write_ics
 from publish.rss import write_rss
@@ -214,6 +215,13 @@ def run(offline: bool = False, fail_under: int | None = None,
         if getattr(adapter, "diagnostics", None):
             diagnostics[adapter.source_label] = adapter.diagnostics
 
+    # Does the API key still authenticate? Asked on every live run, because
+    # the LLM sources are cached and call the model only when their page
+    # changes -- a dead key would otherwise hide until the run that needs
+    # it. One free request; never raises (see keycheck.py).
+    anthropic_key = ({"status": "not checked (offline build)"} if offline
+                     else check_anthropic_key())
+
     # 2. Dedupe across sources, then 3. classify classical-vs-other.
     deduped = dedupe(raw_events)
     classified = classify(deduped)
@@ -251,6 +259,7 @@ def run(offline: bool = False, fail_under: int | None = None,
         return {
             "mode": "diagnostic (--only): no files written",
             "per_source": per_source,
+            "anthropic_key": anthropic_key,
             "diagnostics": diagnostics,
             "collected": len(raw_events),
             "after_dedupe": len(deduped),
@@ -283,6 +292,7 @@ def run(offline: bool = False, fail_under: int | None = None,
 
     summary = {
         "per_source": per_source,
+        "anthropic_key": anthropic_key,
         "collected": len(raw_events),
         "after_dedupe": len(deduped),
         "by_channel": {g["label"]: len(g["events"]) for g in groups},

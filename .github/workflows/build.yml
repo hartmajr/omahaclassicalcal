@@ -46,6 +46,9 @@ jobs:
       - name: Test classifier
         run: python tests/test_classify.py
 
+      - name: Test key check
+        run: python tests/test_keycheck.py
+
       - name: Preflight - robots.txt
         run: python scripts/check_robots.py
 

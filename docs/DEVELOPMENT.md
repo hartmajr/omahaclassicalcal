@@ -391,6 +391,45 @@ py main.py
 ```
 
 
+## Is the key still good? Rotating it
+
+Every live run asks the API whether the key authenticates and publishes the
+answer in `status.json` as `anthropic_key` (`keycheck.py`, added 2026-12-02):
+
+| `status` | meaning | what to do |
+|---|---|---|
+| `ok` | the key authenticates | nothing |
+| `rejected` (with `http`, `error`) | the API refused it: expired, revoked, or mistyped | rotate it, below |
+| `missing` | the runner had no key | the repo secret is gone or misnamed |
+| `unreachable` | no answer, or a server error | nothing; it says nothing about the key. Read next week's |
+| `not checked (offline build)` | a fixtures build | nothing |
+
+The check exists because the LLM sources are content-hash cached: a run calls
+the model only when a source's page has changed. Without it a dead key hides
+behind a green build for as long as the page stays the same, then fails on
+the one run that needed it. (When that happens the source reports an
+`ERROR:` in `per_source` and its stored concerts stay published; nothing is
+lost, but new concerts stop arriving.)
+
+It is one request for the model list. It costs no tokens. It proves the key
+authenticates, **not** that the account has credit: an empty balance is only
+refused at the model call. `status.json` is public, so the result carries
+the HTTP status and the API's error type and never any part of the key.
+
+To rotate the key:
+
+1. Create a new key in the Anthropic Console. Give it its own name; do not
+   share a key with another project, so revoking one never touches the other.
+2. GitHub: the repo → Settings → Secrets and variables → Actions →
+   `ANTHROPIC_API_KEY` → edit, paste, save.
+3. Actions → "Build calendar" → Run workflow. When it finishes,
+   `status.json` must read `"anthropic_key": {"status": "ok"}`.
+4. Revoke the old key in the Console.
+
+A key with an expiry date fails silently on that date. If you set one, put
+it in your calendar.
+
+
 ## Before making the repository public
 
 A checklist, in rough order of consequence:
