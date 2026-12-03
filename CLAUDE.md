@@ -89,6 +89,21 @@ though it does upsert fetched events into `events.db`.
 
 ## Open items
 
+- **Key check: first reading due on the Monday 2026-12-07 run.** The
+  `anthropic_key` field was added 2026-12-02 and no build has carried it
+  yet. Read it in `status.json` after that run. Whether the current secret
+  still authenticates is not known: recent runs served Omaha Chamber Music
+  from the cache and never called the model. `rejected` or `missing` means
+  rotate the secret (steps in `docs/DEVELOPMENT.md`). Delete this item once
+  it reads `ok`.
+- **2026-12-03 02:01 UTC manual run: the October host-block signature is
+  back, and both UNL sources timed out. Not investigated.** Orchestra Omaha
+  returned a non-JSON reply and Lincoln's Symphony returned 0 -- the pair
+  that share a host, failing the way they did 2026-10-05 (see below). UNL
+  Glenn Korff and the Lied Center (both read from events.unl.edu) timed
+  out. Nothing was pruned and the stored events stayed published. Read
+  Monday's run before acting: once is a bad evening on the runner, twice
+  is the block, and then the rule is ask, don't disguise.
 - **Juilliard returns 403 — to our HTTP client, not our User-Agent.**
   robots.txt *permits* the path. Retested 2026-09-23: `curl` sending our
   exact User-Agent gets 200 while the adapter's `httpx`, same UA, same
