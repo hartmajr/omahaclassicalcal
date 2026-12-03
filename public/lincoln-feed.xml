@@ -7,34 +7,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 23:58:37 +0000</lastBuildDate>
-    <item>
-      <title>UG Julia Steffensmeier, trumpet — Nov 30, 2026</title>
-      <link>http://events.unl.edu/music/2026/11/30/204296/</link>
-      <description>First Plymouth Congregational Church Room
-Monday, November 30, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">3905fea3056491c8@omaha-classical-calendar</guid>
-      <pubDate>Mon, 30 Nov 2026 23:58:37 +0000</pubDate>
-    </item>
-    <item>
-      <title>DMA Justin Payne, voice — Dec 1, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/01/204297/</link>
-      <description>Kimball Recital Hall Room
-Tuesday, December 1, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">69e5d54d93f94d07@omaha-classical-calendar</guid>
-      <pubDate>Mon, 30 Nov 2026 23:58:37 +0000</pubDate>
-    </item>
-    <item>
-      <title>UG Tony Garrett, violin — Dec 2, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/02/204298/</link>
-      <description>Westbrook Performance Hall Room
-Wednesday, December 2, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">d7c3ed613bc0bf1f@omaha-classical-calendar</guid>
-      <pubDate>Mon, 30 Nov 2026 23:58:37 +0000</pubDate>
-    </item>
+    <lastBuildDate>Thu, 03 Dec 2026 02:01:33 +0000</lastBuildDate>
     <item>
       <title>DMA Wenhao Zhang, piano — Dec 3, 2026</title>
       <link>http://events.unl.edu/music/2026/12/03/204299/</link>
@@ -192,16 +165,6 @@ Source: UNL Glenn Korff School of Music</description>
       <pubDate>Wed, 11 Nov 2026 02:35:30 +0000</pubDate>
     </item>
     <item>
-      <title>Chamberfest 2 — Nov 30, 2026</title>
-      <link>http://events.unl.edu/music/2026/11/30/200811/</link>
-      <description>Westbrook Music Building Room 130
-Monday, November 30, 2026 · 7:30 PM
-This event is free and open to the public.
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">8c2dfb6726278827@omaha-classical-calendar</guid>
-      <pubDate>Mon, 26 Oct 2026 17:13:15 +0000</pubDate>
-    </item>
-    <item>
       <title>Saxophone Studio Recital — Dec 7, 2026</title>
       <link>http://events.unl.edu/music/2026/12/07/200886/</link>
       <description>Westbrook Music Building Room 130
@@ -247,15 +210,6 @@ This event is free and open to the public.
 Source: UNL Glenn Korff School of Music</description>
       <guid isPermaLink="false">df5d138bbd832aaa@omaha-classical-calendar</guid>
       <pubDate>Mon, 26 Oct 2026 17:13:15 +0000</pubDate>
-    </item>
-    <item>
-      <title>CornHusker Marching Band Highlight Show — Dec 1, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/01/203279/</link>
-      <description>Lied Center Room
-Tuesday, December 1, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">790f4de9e36ca703@omaha-classical-calendar</guid>
-      <pubDate>Mon, 05 Oct 2026 23:40:40 +0000</pubDate>
     </item>
   </channel>
 </rss>

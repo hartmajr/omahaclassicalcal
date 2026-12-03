@@ -4,67 +4,25 @@ PRODID:-//Omaha Classical Calendar//EN
 X-WR-CALNAME:Omaha Classical Calendar — In Omaha
 X-WR-TIMEZONE:America/Chicago
 BEGIN:VEVENT
-SUMMARY:UNO Keyboard Area Recital
-DTSTART:20261130T193000
-DTEND:20261130T193000
-DTSTAMP:20261130T235837Z
-UID:da6f55a01ebb1573@omaha-classical-calendar
+SUMMARY:Student Recital - Jeffrey Luzum
+DTSTART:20261202T193000
+DTEND:20261202T193000
+DTSTAMP:20261203T020133Z
+UID:000e80602d20a752@omaha-classical-calendar
 CATEGORIES:Concert/Performance
-DESCRIPTION:This event is free\n\nPARKING: There is open parking (no permi
- t required) after 7:00 p.m. across the Dodge Campus\, including all surfac
- e lots and the East and West Garages. Click here for more details includin
- g a campus map.\n\nPlease see…\n\nSource: UNO School of Music\nhttps://e
- vents.unomaha.edu/event/uno-keyboard-area-recital-11-30
+DESCRIPTION:On Wednesday\, December 2nd\, at 7:30 Jeffrey Luzum will perfo
+ rm a senior cello recital at the Strauss Performing Arts Center on the Uni
+ versity of Nebraska at Omaha campus. Mr. Luzum will perform works by Bach
+ \, Romberg\, and Elgar. Christi…\n\nSource: UNO School of Music\nhttps:/
+ /events.unomaha.edu/event/student-recital-jeffrey-luzum
 LOCATION:Strauss Performing Arts Center
-URL:https://events.unomaha.edu/event/uno-keyboard-area-recital-11-30
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:UNO Maverick Quartet-in-Residence
-DTSTART:20261201T121500
-DTEND:20261201T131500
-DTSTAMP:20261130T235837Z
-UID:6facf2b04b0c5ea4@omaha-classical-calendar
-CATEGORIES:Concert/Performance
-DESCRIPTION:The UNO Maverick Quartet\, quartet-in-residence at the Fred & 
- Pamela Buffett Cancer Center perform a wide variety of genres for patients
- \, staff\, and passersbys. Performances are free and open to the public. T
- his partnership is made possible…\n\nSource: UNO School of Music\nhttps:
- //events.unomaha.edu/event/uno-maverick-quartet-in-residence929
-LOCATION:Fred & Pamela Buffett Cancer Center
-URL:https://events.unomaha.edu/event/uno-maverick-quartet-in-residence929
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Cantus
-DTSTART:20261201T190000
-DTEND:20261201T190000
-DTSTAMP:20261130T235837Z
-UID:c17322cf879e81b8@omaha-classical-calendar
-CATEGORIES:Chamber Music
-DESCRIPTION:Free and open to the public.\n\nSource: Vesper Concerts\nhttps
- ://vesperconcerts.org/cantus/
-LOCATION:Presbyterian Church of the Cross
-URL:https://vesperconcerts.org/cantus/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:UNO Choirs Concert
-DTSTART:20261201T193000
-DTEND:20261201T193000
-DTSTAMP:20261130T235837Z
-UID:8835549085ead53f@omaha-classical-calendar
-CATEGORIES:Concert/Performance
-DESCRIPTION:Choose Your Own Ticket Price - $0 and up!!\n\n(For those choos
- ing to pay more than $0\, cash and checks will be accepted at the door.)\n
- \nPARKING: There is open parking (no permit required) after 7:00 p.m. acro
- ss the Dodge Campus\, including all…\n\nSource: UNO School of Music\nhtt
- ps://events.unomaha.edu/event/uno-choirs-concert-101326
-LOCATION:Strauss Performing Arts Center
-URL:https://events.unomaha.edu/event/uno-choirs-concert-101326
+URL:https://events.unomaha.edu/event/student-recital-jeffrey-luzum
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:UNO Maverick Quartet-in-Residence
 DTSTART:20261203T121500
 DTEND:20261203T131500
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:37f6ea30a6285599@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:The UNO Maverick Quartet\, quartet-in-residence at the Fred & 
@@ -79,7 +37,7 @@ BEGIN:VEVENT
 SUMMARY:UNO String Area Recital
 DTSTART:20261205T140000
 DTEND:20261205T140000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:726ee0fbd718b249@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:This event is free\n\nPARKING: There is open parking on weeken
@@ -94,7 +52,7 @@ BEGIN:VEVENT
 SUMMARY:UNO University Band and Nebraska Wind Symphony Concert
 DTSTART:20261206T150000
 DTEND:20261206T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:94f2305b5cf91e9a@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:Choose Your Own Ticket Price - $0 and up!!\n\n(For those choos
@@ -112,7 +70,7 @@ SUMMARY:Millard North High School Wind Symphony and UNO Symphonic Wind Ens
  emble
 DTSTART:20261207T193000
 DTEND:20261207T193000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:7f4596aa1d302c4e@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:Choose Your Own Ticket Price - $0 and up!!\n\n(For those choos
@@ -129,7 +87,7 @@ BEGIN:VEVENT
 SUMMARY:Sound Health Series - Strings
 DTSTART:20261208T120000
 DTEND:20261208T124500
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:1ecb61d54fcf8011@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:String Area students perform at the Fred & Pamela Buffett Canc
@@ -144,7 +102,7 @@ BEGIN:VEVENT
 SUMMARY:Nebraska Medical Orchestra & Choir Winter Concert
 DTSTART:20261209T193000
 DTEND:20261209T193000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:6b2f73c8360691f1@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:Join the Nebraska Medical Orchestra & Choir for their annual w
@@ -160,7 +118,7 @@ BEGIN:VEVENT
 SUMMARY:UNO Maverick Quartet-in-Residence
 DTSTART:20261210T121500
 DTEND:20261210T131500
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:5ec201658bd90c0b@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:The UNO Maverick Quartet\, quartet-in-residence at the Fred & 
@@ -172,10 +130,25 @@ LOCATION:Fred & Pamela Buffett Cancer Center
 URL:https://events.unomaha.edu/event/uno-maverick-quartet-in-residence929
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Student Recital - Elizabeth Ford
+DTSTART:20261210T170000
+DTEND:20261210T170000
+DTSTAMP:20261203T020133Z
+UID:0e2384ac5f12cf5f@omaha-classical-calendar
+CATEGORIES:Concert/Performance
+DESCRIPTION:On Thursday\, December 10\, at 5:00pm Elizabeth Ford will perf
+ orm a senior Trumpet recital at the Strauss Performing Arts Center on the 
+ University of Nebraska at Omaha campus. Ms. Ford will perform works by Tar
+ tini\, Haydn\, Ketting\, Bozza\,…\n\nSource: UNO School of Music\nhttps:
+ //events.unomaha.edu/event/student-recital-elizabeth-ford-1210
+LOCATION:Strauss Performing Arts Center
+URL:https://events.unomaha.edu/event/student-recital-elizabeth-ford-1210
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Student Recital - Hannah Gammill
 DTSTART:20261210T193000
 DTEND:20261210T193000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:8ef0496c1700fc24@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:On Thursday\, December 10\, at 7:30 p.m.\, Hannah Gammill will
@@ -187,10 +160,25 @@ LOCATION:Strauss Performing Arts Center
 URL:https://events.unomaha.edu/event/student-recital-hannah-gammill
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Student Recital - Brooke Margheim
+DTSTART:20261211T170000
+DTEND:20261211T170000
+DTSTAMP:20261203T020133Z
+UID:949f8c9e3f65fac6@omaha-classical-calendar
+CATEGORIES:Concert/Performance
+DESCRIPTION:On Friday\, December 11\, at 5pm Brooke Margheim will perform 
+ a senior voice recital at the Strauss Performing Arts Center on the Univer
+ sity of Nebraska at Omaha campus. Ms. Margheim will perform works by Schum
+ ann\, Vernon Duke\, and Duke…\n\nSource: UNO School of Music\nhttps://ev
+ ents.unomaha.edu/event/student-recital-brooke-margheim
+LOCATION:Strauss Performing Arts Center
+URL:https://events.unomaha.edu/event/student-recital-brooke-margheim
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:UNO Maverick Quartet-in-Residence
 DTSTART:20261215T121500
 DTEND:20261215T131500
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:bb7b5908b6964daa@omaha-classical-calendar
 CATEGORIES:Concert/Performance
 DESCRIPTION:The UNO Maverick Quartet\, quartet-in-residence at the Fred & 
@@ -205,7 +193,7 @@ BEGIN:VEVENT
 SUMMARY:A Festival of Christmas Brass
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261221
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:2c22d31908971c35@omaha-classical-calendar
 CATEGORIES:Symphony Cathedral
 DESCRIPTION:The Omaha Symphony in collaboration with Saint Cecilia Cathedr
@@ -217,7 +205,7 @@ BEGIN:VEVENT
 SUMMARY:Falletta & Mendelssohn's “Italian”
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:13b4aef9964d4601@omaha-classical-calendar
 CATEGORIES:Symphony Joslyn
 DESCRIPTION:Be transported to the Italian countryside in this dynamic and 
@@ -230,7 +218,7 @@ BEGIN:VEVENT
 SUMMARY:Rachmaninoff’s Symphonic Dances
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270117
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:942eabebd1f77504@omaha-classical-calendar
 CATEGORIES:Masterworks
 DESCRIPTION:The thunder of percussion propels this program from the dance 
@@ -243,7 +231,7 @@ BEGIN:VEVENT
 SUMMARY:Sterling Elliott
 DTSTART:20270126T190000
 DTEND:20270126T190000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:9549e1ca2d552bab@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Free and open to the public.\n\nSource: Vesper Concerts\nhttps
@@ -255,7 +243,7 @@ BEGIN:VEVENT
 SUMMARY:The Pigeon Keeper (Jan 28)
 DTSTART:20270128T183000
 DTEND:20270128T183000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:8bc500833c3d9b80@omaha-classical-calendar
 CATEGORIES:Opera
 DESCRIPTION:Music by David Hanlon.\n\nSource: Opera Omaha\nhttps://operaom
@@ -267,7 +255,7 @@ BEGIN:VEVENT
 SUMMARY:January Final Fridays @ the Conservatory
 DTSTART:20270129T120000
 DTEND:20270129T130000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:12497416d96225e7@omaha-classical-calendar
 CATEGORIES:all ages\, Events\, music for anyone
 DESCRIPTION:FINAL FRIDAYS @ THE CONSERVATORY \n\n\n\nEnd your month on the
@@ -283,7 +271,7 @@ BEGIN:VEVENT
 SUMMARY:The Pigeon Keeper (Jan 29)
 DTSTART:20270129T183000
 DTEND:20270129T183000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:e27f76e55891f807@omaha-classical-calendar
 CATEGORIES:Opera
 DESCRIPTION:Music by David Hanlon.\n\nSource: Opera Omaha\nhttps://operaom
@@ -295,7 +283,7 @@ BEGIN:VEVENT
 SUMMARY:The Pigeon Keeper (Jan 30)
 DTSTART:20270130T140000
 DTEND:20270130T140000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:a8ddd07993118e99@omaha-classical-calendar
 CATEGORIES:Opera
 DESCRIPTION:Music by David Hanlon.\n\nSource: Opera Omaha\nhttps://operaom
@@ -307,7 +295,7 @@ BEGIN:VEVENT
 SUMMARY:Heritage Series 1: Masters of Piano & Strings
 DTSTART:20270131T150000
 DTEND:20270131T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:47e8f3601ff0e113@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Music from master composers for strings\, featuring Haydn\, Mo
@@ -320,7 +308,7 @@ BEGIN:VEVENT
 SUMMARY:Dvorak Symphony No. 6
 DTSTART:20270206T190000
 DTEND:20270206T210000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:1efe775118700c08@omaha-classical-calendar
 CATEGORIES:Orchestra Omaha
 DESCRIPTION:@ 			\n			\n							\n		\n			\n\n\n\n\n\nOrchestra Omaha perfor
@@ -334,7 +322,7 @@ BEGIN:VEVENT
 SUMMARY:Christine Beard
 DTSTART:20270214T150000
 DTEND:20270214T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:126684aad00f3ef9@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Free and open to the public.\n\nSource: Vesper Concerts\nhttps
@@ -346,7 +334,7 @@ BEGIN:VEVENT
 SUMMARY:Mozart’s Symphony No. 25
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:c0cf6cc38745a81a@omaha-classical-calendar
 CATEGORIES:Symphony Joslyn
 DESCRIPTION:Mozart’s “Little” G Minor headlines a program led by con
@@ -360,7 +348,7 @@ BEGIN:VEVENT
 SUMMARY:Mahler’s Fourth
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270228
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:2182621791d819ed@omaha-classical-calendar
 CATEGORIES:Masterworks
 DESCRIPTION:Mozart and Mahler’s soprano-led masterpieces carry the audie
@@ -372,7 +360,7 @@ BEGIN:VEVENT
 SUMMARY:February Final Fridays @ the Conservatory
 DTSTART:20270226T120000
 DTEND:20270226T130000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:68760e9bfaa41805@omaha-classical-calendar
 CATEGORIES:all ages\, Events\, music for anyone
 DESCRIPTION:Free lunch-time concert at the Conservatory. Enjoy coffee\, an
@@ -388,7 +376,7 @@ BEGIN:VEVENT
 SUMMARY:Nebraska Wind Symphony
 DTSTART:20270227T193000
 DTEND:20270227T193000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:420c645402b23990@omaha-classical-calendar
 DESCRIPTION:featuring our first NWS Middle School All Star Honor Band\; Pr
  emiering a new composition for Middle School Band by William Owens\n\nSour
@@ -401,7 +389,7 @@ BEGIN:VEVENT
 SUMMARY:Heritage Series 2: Masters of String Quartets
 DTSTART:20270314T150000
 DTEND:20270314T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:1f7a4ea151d828b8@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:The Heritage String Quartet performs Haydn's 'Sun' Quartet alo
@@ -414,7 +402,7 @@ BEGIN:VEVENT
 SUMMARY:Ariadne auf Naxos (Mar 19)
 DTSTART:20270319T193000
 DTEND:20270319T193000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:36109bd131ac7316@omaha-classical-calendar
 CATEGORIES:Opera
 DESCRIPTION:Music by Richard Strauss.\n\nSource: Opera Omaha\nhttps://oper
@@ -426,7 +414,7 @@ BEGIN:VEVENT
 SUMMARY:Ariadne auf Naxos (Mar 21)
 DTSTART:20270321T140000
 DTEND:20270321T140000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:af4a277566d79837@omaha-classical-calendar
 CATEGORIES:Opera
 DESCRIPTION:Music by Richard Strauss.\n\nSource: Opera Omaha\nhttps://oper
@@ -438,7 +426,7 @@ BEGIN:VEVENT
 SUMMARY:Susanna Perry Gilmore Plays Mozart
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270404
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:ba217e782048992d@omaha-classical-calendar
 CATEGORIES:Masterworks
 DESCRIPTION:Concertmaster Susanna Perry Gilmore shines in Mozart’s intim
@@ -451,7 +439,7 @@ BEGIN:VEVENT
 SUMMARY:Stravinsky's Pulcinella
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:0f9bfdebfc70cf55@omaha-classical-calendar
 CATEGORIES:Symphony Joslyn
 DESCRIPTION:Stravinsky’s mastery of neo-classical composition shines in 
@@ -463,7 +451,7 @@ BEGIN:VEVENT
 SUMMARY:Chamber Ensemble at The Joslyn
 DTSTART:20270418T132000
 DTEND:20270418T134000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:5d927b65fa8802a8@omaha-classical-calendar
 DESCRIPTION:Enjoy a special performance by Omaha Conservatory of Music cha
  mber musicians at The Joslyn! As part of our ongoing partnership with Omah
@@ -478,7 +466,7 @@ BEGIN:VEVENT
 SUMMARY:Texas Guitar Quartet
 DTSTART:20270423T190000
 DTEND:20270423T190000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:aa25c6ea514c5bf2@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Free and open to the public.\n\nSource: Vesper Concerts\nhttps
@@ -490,7 +478,7 @@ BEGIN:VEVENT
 SUMMARY:Nebraska Wind Symphony
 DTSTART:20270425T193000
 DTEND:20270425T193000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:166f35eefd66db43@omaha-classical-calendar
 DESCRIPTION:Premier of new composition for advanced concert band by local 
  composer and former NWS Associate Director Keith Michael Davis\n\nSource: 
@@ -502,7 +490,7 @@ BEGIN:VEVENT
 SUMMARY:Alessandro
 DTSTART:20270430T193000
 DTEND:20270430T193000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:fc47b6373a820a5f@omaha-classical-calendar
 CATEGORIES:Opera
 DESCRIPTION:Music by George Frideric Handel.\n\nSource: Opera Omaha\nhttps
@@ -514,7 +502,7 @@ BEGIN:VEVENT
 SUMMARY:Nebraska Wind Symphony Small Ensembles
 DTSTART:20270502T150000
 DTEND:20270502T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:de1f9b59f1518940@omaha-classical-calendar
 DESCRIPTION:NWS Small Ensembles concert\; Experience the variety of talent
   within our playing membership\n\nSource: Nebraska Wind Symphony\nhttps://
@@ -526,7 +514,7 @@ BEGIN:VEVENT
 SUMMARY:Sibelius’ Second
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270509
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:3ed591f781910075@omaha-classical-calendar
 CATEGORIES:Masterworks
 DESCRIPTION:Sibelius’ popular Second Symphony and Beethoven’s expressi
@@ -540,7 +528,7 @@ BEGIN:VEVENT
 SUMMARY:Heritage Series 3: Masters of Songs & Strings
 DTSTART:20270516T150000
 DTEND:20270516T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:4116df136ee8b286@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Soprano Karina Brazas\, pianist Anne Madison\, and the Heritag
@@ -553,7 +541,7 @@ BEGIN:VEVENT
 SUMMARY:Beethoven & Haydn
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:2582e276d01044ff@omaha-classical-calendar
 CATEGORIES:Symphony Joslyn
 DESCRIPTION:Haydn\, the Grandfather of the Symphony\, and his reluctant pr
@@ -566,7 +554,7 @@ BEGIN:VEVENT
 SUMMARY:Applied Underwriters Presents Beethoven’s Ninth
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270606
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:ce90e916a4c50212@omaha-classical-calendar
 CATEGORIES:Masterworks
 DESCRIPTION:The season concludes with one of the most famous symphonies of
@@ -578,7 +566,7 @@ BEGIN:VEVENT
 SUMMARY:Summer Concert Series concert
 DTSTART:20270606T150000
 DTEND:20270606T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:90870adee8707357@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Program TBA\; stay tuned for Summer Series programs.\n\nSource
@@ -591,7 +579,7 @@ BEGIN:VEVENT
 SUMMARY:Summer Concert with the Nebraska Wind Symphony Swingtones
 DTSTART:20270606T180000
 DTEND:20270606T180000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:85386fd9483f3e76@omaha-classical-calendar
 CATEGORIES:Swingtones
 DESCRIPTION:Source: Nebraska Wind Symphony\nhttps://nebraskawindsymphony.c
@@ -603,7 +591,7 @@ BEGIN:VEVENT
 SUMMARY:Summer Concert Series concert
 DTSTART:20270613T150000
 DTEND:20270613T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:4b18fddbc1b2edd4@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Program TBA\; stay tuned for Summer Series programs.\n\nSource
@@ -616,7 +604,7 @@ BEGIN:VEVENT
 SUMMARY:Summer Concert Series concert
 DTSTART:20270620T150000
 DTEND:20270620T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:459125bd8438c279@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Program TBA\; stay tuned for Summer Series programs.\n\nSource
@@ -629,7 +617,7 @@ BEGIN:VEVENT
 SUMMARY:Summer Concert Series concert
 DTSTART:20270627T150000
 DTEND:20270627T150000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:6dbd3245a9b1ea6a@omaha-classical-calendar
 CATEGORIES:Chamber Music
 DESCRIPTION:Program TBA\; stay tuned for Summer Series programs.\n\nSource
@@ -642,12 +630,24 @@ BEGIN:VEVENT
 SUMMARY:Summer Concert with the Nebraska Wind Symphony Swingtones
 DTSTART:20270702T190000
 DTEND:20270702T190000
-DTSTAMP:20261130T235837Z
+DTSTAMP:20261203T020133Z
 UID:006c0dd4fb071d4c@omaha-classical-calendar
 CATEGORIES:Swingtones
 DESCRIPTION:Source: Nebraska Wind Symphony\nhttps://nebraskawindsymphony.c
  om/seasons/season50/
 LOCATION:Stinson Park\, Aksarben Village\, 2285 S 67th St
 URL:https://nebraskawindsymphony.com/seasons/season50/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Adam Hu
+DTSTART:20271115T190000
+DTEND:20271115T190000
+DTSTAMP:20261203T020133Z
+UID:ff178e8b15923d6d@omaha-classical-calendar
+CATEGORIES:Chamber Music
+DESCRIPTION:Free and open to the public.\n\nSource: Vesper Concerts\nhttps
+ ://vesperconcerts.org/adam-hu/
+LOCATION:Presbyterian Church of the Cross
+URL:https://vesperconcerts.org/adam-hu/
 END:VEVENT
 END:VCALENDAR
