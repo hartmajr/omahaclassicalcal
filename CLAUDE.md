@@ -89,21 +89,12 @@ though it does upsert fetched events into `events.db`.
 
 ## Open items
 
-- **Key check: first reading due on the Monday 2026-12-07 run.** The
-  `anthropic_key` field was added 2026-12-02 and no build has carried it
-  yet. Read it in `status.json` after that run. Whether the current secret
-  still authenticates is not known: recent runs served Omaha Chamber Music
-  from the cache and never called the model. `rejected` or `missing` means
-  rotate the secret (steps in `docs/DEVELOPMENT.md`). Delete this item once
-  it reads `ok`.
-- **2026-12-03 02:01 UTC manual run: the October host-block signature is
-  back, and both UNL sources timed out. Not investigated.** Orchestra Omaha
-  returned a non-JSON reply and Lincoln's Symphony returned 0 -- the pair
-  that share a host, failing the way they did 2026-10-05 (see below). UNL
-  Glenn Korff and the Lied Center (both read from events.unl.edu) timed
-  out. Nothing was pruned and the stored events stayed published. Read
-  Monday's run before acting: once is a bad evening on the runner, twice
-  is the block, and then the rule is ask, don't disguise.
+- **events.unl.edu times out on the runners now and then.** Both UNL
+  sources (Glenn Korff and the Lied Center) timed out together on the
+  2026-11-09, 11-23 and 12-03 runs, and came back on the next run each
+  time; the prune guard kept their stored events published. Not a block
+  (a timeout, not a 403). If it starts happening every run, try spacing the
+  two sources' fetches apart before touching the timeout.
 - **Juilliard returns 403 — to our HTTP client, not our User-Agent.**
   robots.txt *permits* the path. Retested 2026-09-23: `curl` sending our
   exact User-Agent gets 200 while the adapter's `httpx`, same UA, same
@@ -204,6 +195,11 @@ though it does upsert fetched events into `events.db`.
   case it recurs. If it does: a 403 to our client means ask, don't
   disguise; a timeout of the pair on the runners means try spacing the two
   fetches apart, not lengthening the timeout.
+  The same pair failure (Orchestra Omaha non-JSON, LSO 0) showed up on two
+  manual runs, 2026-11-03 and 2026-12-03, both around 02:00 UTC. Each time
+  the next scheduled run read both sites normally (12-07: 1 + 10 events),
+  so treat a single run like that as noise. Two runs in a row would be the
+  block.
 - **Deploy**: done 2026-09-01 (see State above). Nothing left to configure;
   the daily schedule keeps it fresh.
 - **In Lincoln looks thin** (9 of 19 collected events classified classical).
