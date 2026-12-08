@@ -7,7 +7,17 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 02:01:33 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:24:57 +0000</lastBuildDate>
+    <item>
+      <title>UNO String Area - Community String Recital — Dec 12, 2026</title>
+      <link>https://events.unomaha.edu/event/uno-string-area-community-string-recital</link>
+      <description>Strauss Performing Arts Center
+Saturday, December 12, 2026 · 11:00 AM
+Join the UNO String Area in collaboration with our community teachers for an early afternoon of string music, featuring students from the studios of: Lucy Duke, Yi-Miao Huang, Zach Reff, Tyler Sieh,  Kevin Tompkins and Juliet Yoshida with Adam Hu, piano.  12/12, 11amStrauss, Recital Hall Free and open to the public
+Source: UNO School of Music</description>
+      <guid isPermaLink="false">3a1bbff7f5728e76@omaha-classical-calendar</guid>
+      <pubDate>Tue, 08 Dec 2026 00:24:57 +0000</pubDate>
+    </item>
     <item>
       <title>Adam Hu — Nov 15, 2027</title>
       <link>https://vesperconcerts.org/adam-hu/</link>
@@ -83,20 +93,6 @@ Brooke Margheim (soprano) is a student of Dr. Justin Payne and partakes in conce
 Source: UNO School of Music</description>
       <guid isPermaLink="false">949f8c9e3f65fac6@omaha-classical-calendar</guid>
       <pubDate>Mon, 23 Nov 2026 22:34:38 +0000</pubDate>
-    </item>
-    <item>
-      <title>Millard North High School Wind Symphony and UNO Symphonic Wind Ensemble — Dec 7, 2026</title>
-      <link>https://events.unomaha.edu/event/symphonic-wind-ensemble-and-millard-north-high-school</link>
-      <description>Strauss Performing Arts Center
-Monday, December 7, 2026 · 7:30 PM
-Choose Your Own Ticket Price - $0 and up!!
-
-(For those choosing to pay more than $0, cash and checks will be accepted at the door.)
-
-PARKING: There is open parking (no permit required) after 7:00 p.m. on weekdays across the Dodge Campus, including all surface lots and the East and West Garages. Click here for more details including a campus map.
-Source: UNO School of Music</description>
-      <guid isPermaLink="false">7f4596aa1d302c4e@omaha-classical-calendar</guid>
-      <pubDate>Mon, 09 Nov 2026 21:24:12 +0000</pubDate>
     </item>
     <item>
       <title>Chamber Ensemble at The Joslyn — Apr 18, 2027</title>
@@ -201,22 +197,6 @@ Source: Omaha Symphony</description>
       <pubDate>Mon, 02 Nov 2026 20:41:26 +0000</pubDate>
     </item>
     <item>
-      <title>UNO University Band and Nebraska Wind Symphony Concert — Dec 6, 2026</title>
-      <link>https://events.unomaha.edu/event/uno-university-band-and-nebraska-wind-symphony-concert-1207</link>
-      <description>Strauss Performing Arts Center
-Sunday, December 6, 2026 · 3:00 PM
-Choose Your Own Ticket Price - $0 and up!!
-
-(For those choosing to pay more than $0, cash and checks will be accepted at the door.)
-
-PARKING: There is open parking (no permit required) on weekends across the Dodge Campus, including all surface lots and the East and West Garages. Click here for more details including a campus map.
-
-Please see Event Website for livestream.
-Source: UNO School of Music</description>
-      <guid isPermaLink="false">94f2305b5cf91e9a@omaha-classical-calendar</guid>
-      <pubDate>Mon, 26 Oct 2026 17:13:15 +0000</pubDate>
-    </item>
-    <item>
       <title>February Final Fridays @ the Conservatory — Feb 26, 2027</title>
       <link>https://omahacm.org/calendar/february-final-fridays-the-conservatory/</link>
       <description>Omaha Conservatory of Music:, 7023 Cass St, Omaha, NE, 68132, United States
@@ -308,26 +288,6 @@ Program TBA; stay tuned for Summer Series programs.
 Source: Omaha Chamber Music Society</description>
       <guid isPermaLink="false">6dbd3245a9b1ea6a@omaha-classical-calendar</guid>
       <pubDate>Mon, 12 Oct 2026 20:12:22 +0000</pubDate>
-    </item>
-    <item>
-      <title>Heritage Series 1: Masters of Piano &amp; Strings — Jan 31, 2027</title>
-      <link>https://www.omahachambermusic.org/concerts-new</link>
-      <description>Omaha Conservatory of Music
-Sunday, January 31, 2027 · 3:00 PM
-Music from master composers for strings, featuring Haydn, Mozart, and Saint-Saëns.
-Source: Omaha Chamber Music Society</description>
-      <guid isPermaLink="false">47e8f3601ff0e113@omaha-classical-calendar</guid>
-      <pubDate>Tue, 06 Oct 2026 00:54:51 +0000</pubDate>
-    </item>
-    <item>
-      <title>Heritage Series 2: Masters of String Quartets — Mar 14, 2027</title>
-      <link>https://www.omahachambermusic.org/concerts-new</link>
-      <description>Omaha Conservatory of Music
-Sunday, March 14, 2027 · 3:00 PM
-The Heritage String Quartet performs Haydn's 'Sun' Quartet alongside works of Beethoven and Saint-Saëns.
-Source: Omaha Chamber Music Society</description>
-      <guid isPermaLink="false">1f7a4ea151d828b8@omaha-classical-calendar</guid>
-      <pubDate>Tue, 06 Oct 2026 00:54:51 +0000</pubDate>
     </item>
   </channel>
 </rss>
