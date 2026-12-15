@@ -7,61 +7,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:24:57 +0000</lastBuildDate>
-    <item>
-      <title>Wind Ensemble — Dec 10, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/10/204524/</link>
-      <description>Kimball Recital Hall Room
-Thursday, December 10, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">0ab009a4d1795c66@omaha-classical-calendar</guid>
-      <pubDate>Tue, 08 Dec 2026 00:24:57 +0000</pubDate>
-    </item>
-    <item>
-      <title>UG Charlie Smith, composition — Dec 11, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/11/204525/</link>
-      <description>Westbrook Performance Hall Room
-Friday, December 11, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">c749121606ec31c1@omaha-classical-calendar</guid>
-      <pubDate>Tue, 08 Dec 2026 00:24:57 +0000</pubDate>
-    </item>
-    <item>
-      <title>UG Hayden Giannini, percussion — Dec 12, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/12/204526/</link>
-      <description>Westbrook Performance Hall Room
-Saturday, December 12, 2026 · 5:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">12fddb477076786c@omaha-classical-calendar</guid>
-      <pubDate>Tue, 08 Dec 2026 00:24:57 +0000</pubDate>
-    </item>
-    <item>
-      <title>DMA Xinyi Lu, piano — Dec 8, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/08/204374/</link>
-      <description>Kimball Recital Hall Room
-Tuesday, December 8, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">1a193a4b3b0fabce@omaha-classical-calendar</guid>
-      <pubDate>Mon, 30 Nov 2026 23:58:37 +0000</pubDate>
-    </item>
-    <item>
-      <title>Campus Orchestra — Dec 9, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/09/204375/</link>
-      <description>Kimball Recital Hall Room
-Wednesday, December 9, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">82bb20a006cb5634@omaha-classical-calendar</guid>
-      <pubDate>Mon, 30 Nov 2026 23:58:37 +0000</pubDate>
-    </item>
-    <item>
-      <title>UG Parker Averill, trumpet — Dec 9, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/09/204377/</link>
-      <description>Westbrook Performance Hall Room
-Wednesday, December 9, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">cc390e9c7fa91783@omaha-classical-calendar</guid>
-      <pubDate>Mon, 30 Nov 2026 23:58:37 +0000</pubDate>
-    </item>
+    <lastBuildDate>Tue, 15 Dec 2026 08:33:55 +0000</lastBuildDate>
     <item>
       <title>CARMEN.maquia Ballet Hispanico — Feb 4, 2027</title>
       <link>https://www.liedcenter.org/event/carmenmaquia-ballet-hisp%C3%A1nico</link>
@@ -80,43 +26,6 @@ Saturday, April 10, 2027 · 7:30 PM
 Source: UNL Glenn Korff School of Music</description>
       <guid isPermaLink="false">3348388b38f51db3@omaha-classical-calendar</guid>
       <pubDate>Wed, 11 Nov 2026 02:35:30 +0000</pubDate>
-    </item>
-    <item>
-      <title>Student Dance Project — Dec 10, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/10/203540/</link>
-      <description>Howell Theatre Room
-Thursday, December 10, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">8535d91c92ea8a39@omaha-classical-calendar</guid>
-      <pubDate>Mon, 26 Oct 2026 17:13:15 +0000</pubDate>
-    </item>
-    <item>
-      <title>Student Dance Project — Dec 11, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/11/203541/</link>
-      <description>Howell Theatre Room
-Friday, December 11, 2026 · 7:30 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">c4f5042b88473fb6@omaha-classical-calendar</guid>
-      <pubDate>Mon, 26 Oct 2026 17:13:15 +0000</pubDate>
-    </item>
-    <item>
-      <title>Student Dance Project — Dec 12, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/12/203543/</link>
-      <description>Howell Theatre Room
-Saturday, December 12, 2026 · 2:00 PM
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">5ccf64eaeb882400@omaha-classical-calendar</guid>
-      <pubDate>Mon, 26 Oct 2026 17:13:15 +0000</pubDate>
-    </item>
-    <item>
-      <title>UNL Symphony Orchestra — Dec 12, 2026</title>
-      <link>http://events.unl.edu/music/2026/12/12/201151/</link>
-      <description>Kimball Recital Hall Room
-Saturday, December 12, 2026 · 7:30 PM
-This event is free and open to the public.
-Source: UNL Glenn Korff School of Music</description>
-      <guid isPermaLink="false">df5d138bbd832aaa@omaha-classical-calendar</guid>
-      <pubDate>Mon, 26 Oct 2026 17:13:15 +0000</pubDate>
     </item>
   </channel>
 </rss>

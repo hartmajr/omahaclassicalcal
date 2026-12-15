@@ -3,4 +3,18 @@ VERSION:2.0
 PRODID:-//Omaha Classical Calendar//EN
 X-WR-CALNAME:Omaha Classical Calendar — Online
 X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+SUMMARY:Leontyne Price Master Class Series | Livestreamed Master Class Wit
+ h Louis Langrée \, View Details
+DTSTART:20270330T190000
+DTEND:20270330T190000
+DTSTAMP:20261215T083355Z
+UID:240ffd2121804478@omaha-classical-calendar
+CATEGORIES:Performance
+DESCRIPTION:Source: Juilliard\nhttps://www.juilliard.edu/event/187241/leon
+ tyne-price-master-class-series-livestreamed-master-class-louis-langree
+LOCATION:Online / Livestream
+URL:https://www.juilliard.edu/event/187241/leontyne-price-master-class-ser
+ ies-livestreamed-master-class-louis-langree
+END:VEVENT
 END:VCALENDAR
