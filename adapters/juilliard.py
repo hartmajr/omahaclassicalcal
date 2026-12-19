@@ -11,10 +11,19 @@ at the "Livestream" / "Streaming Event" venues. With online_only=True we
 keep just those -- the point of including Juilliard in an Omaha calendar is
 the performances you can actually watch from Omaha.
 
-HONESTY NOTE (as with the Symphony): the live HTML selectors below are a
-documented best-effort; the calendar's content and structure were confirmed
-but exact class names should be verified against raw page source. The
-offline fixture is real-shaped data so the pipeline is exercised correctly.
+The HTML selectors were rewritten 2026-12-18 against page 0 as the runner
+received it on 2026-12-15 (the `debug-samples` artifact): each day is an
+`li.event-group` whose `h2.event-group-date` carries `data-date`
+(YYYY-MM-DD), and each event an `article.event-performance-calendar` with
+the title link, a venue field, a tag list and a `<time>`. The earlier
+best-effort parser read only the title's tiny wrapper div, so it saw no
+venue, tags or time: 1 of ~200 streamed events got through, and only
+because "Livestreamed" was in its title.
+
+Times are New York wall-clock. The `<time datetime>` attribute ends in "Z"
+but is NOT UTC -- "2026-12-15T16:00:00Z" displays as "4:00PM" -- so the
+"Z" is dropped and the time is taken as America/New_York, which normalize
+then converts to Omaha time (an 8pm stream is 7pm here).
 """
 
 from __future__ import annotations
@@ -25,6 +34,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 from dateutil import parser as dtparse
@@ -35,7 +45,12 @@ from models import Event
 CALENDAR_URL = "https://www.juilliard.edu/stage-beyond/performance/calendar"
 STREAMING_VENUES = {"livestream", "streaming event"}
 STREAMING_TYPES = {"live streaming"}
-MAX_PAGES = 20   # ~2.5 weeks per page -> roughly a full season
+NEW_YORK = ZoneInfo("America/New_York")
+# A page is 20 events, about 4-5 days in December 2026, so 20 pages reach
+# roughly three months ahead -- not the whole season (700+ performances).
+# Kept at 20 deliberately: more pages is more load on a site that is already
+# wary of us, and each weekly run moves the window forward anyway.
+MAX_PAGES = 20
 # juilliard.edu's robots.txt sets no Crawl-delay, but up to 20 pages back to
 # back is a burst from a site that is already wary of us. Pace them the way
 # the sites that do set one ask for (~3 minutes a week at most) -- and the
@@ -135,51 +150,39 @@ class JuilliardAdapter(Adapter):
     def _from_html(self, html: str) -> list[Event]:
         soup = BeautifulSoup(html, "html.parser")
         events: list[Event] = []
-        current_date = None
-        # Each stage of the walk is counted, so a 0 in status.json says
-        # *where* the events went: no date headings, links without a date
-        # before them, undatable, or simply none tagged as streamed.
-        n = {"date_headings": 0, "event_links": 0, "links_before_any_date": 0,
-             "undated": 0, "online": 0, "kept": 0}
+        # Each stage is counted, so a 0 in status.json says *where* the
+        # events went: no day groups (layout changed), event links outside
+        # any article (markup changed), no usable time, or simply none
+        # tagged as streamed.
+        n = {"day_groups": 0, "articles": 0, "event_links": 0,
+             "links_outside_articles": 0, "untimed": 0, "online": 0, "kept": 0}
         samples: list[str] = []
-        # Each date is an <h2>/<h3> like "Jul 09 Thu"; events follow as
-        # links to /event/. This walks the list, tracking the last date seen.
-        for el in soup.find_all(["h2", "h3", "a"]):
-            text = el.get_text(" ", strip=True)
-            if el.name in {"h2", "h3"} and re.match(r"[A-Z][a-z]{2}\s+\d{1,2}", text):
-                current_date = text
-                n["date_headings"] += 1
-                continue
-            href = el.get("href", "") if el.name == "a" else ""
-            if "/event/" in href:
-                n["event_links"] += 1
-                if not current_date:
-                    n["links_before_any_date"] += 1
-            if "/event/" in href and current_date:
-                block = el.find_parent(["li", "article", "div"])
-                btext = block.get_text(" ", strip=True) if block else text
-                if len(samples) < 3:
-                    # The text the venue/type/time regexes actually see --
-                    # if the nearest block is too small, this shows it.
-                    samples.append(f"[{current_date}] {btext}"[:200])
-                types = [t.lower() for t in re.findall(
-                    r"(Live Streaming|Orchestra|Chamber Music|Recital|Opera / Voice|"
-                    r"Historical Performance|Contemporary / New Work|Jazz|Music)", btext)]
-                venue_m = re.search(r"(Livestream|Streaming Event|[A-Z][\w .'/-]+Hall)", btext)
-                venue = venue_m.group(0) if venue_m else None
-                time_m = re.search(r"(\d{1,2}:\d{2}\s*[AP]M)", btext)
-                start = self._date(current_date, time_m.group(1) if time_m else "7:00PM")
-                if not start:
-                    n["undated"] += 1
+        n["event_links"] = sum(1 for a in soup.find_all("a", href=True)
+                               if "/event/" in a["href"])
+        for group in soup.select("li.event-group"):
+            n["day_groups"] += 1
+            heading = group.select_one("h2.event-group-date")
+            day = heading.get("data-date") if heading else None
+            for art in group.select("article.event-performance-calendar"):
+                link = art.select_one(".title-subtitle a[href]")
+                if not link or "/event/" not in link["href"]:
                     continue
-                online = self._is_online(venue, types)
+                n["articles"] += 1
+                row = _article_row(art, link, day)
+                if len(samples) < 3:
+                    samples.append(" | ".join(str(row.get(k)) for k in
+                                              ("start", "title", "venue", "types"))[:200])
+                if not row.get("start"):
+                    # Never invent a time: a stream you can't tune in to
+                    # isn't worth a calendar entry.
+                    n["untimed"] += 1
+                    continue
+                online = self._is_online(row.get("venue"), row["types"])
                 n["online"] += online
                 if self.online_only and not online:
                     continue
-                events.append(self._build({
-                    "title": text, "url": href, "venue": venue,
-                    "types": types, "start": start.isoformat(),
-                }, online))
+                events.append(self._build(row, online))
+        n["links_outside_articles"] = n["event_links"] - n["articles"]
         n["kept"] = len(events)
         self.diagnostics["parse"] = {**n, "samples": samples}
         return events
@@ -193,8 +196,7 @@ class JuilliardAdapter(Adapter):
                     "drama", "contemporary / new work", "special event"]
 
     def _build(self, r: dict, online: bool) -> Event:
-        start = (dtparse.parse(r["start"]) if r.get("start")
-                 else self._date(r["date_text"], r.get("time", "7:00PM")))
+        start = r.get("start") or self._date(r["date_text"], r.get("time", "7:00PM"))
         types = r.get("types", [])
         lowered = [t.lower() for t in types]
         category = next((t.title() for t in self._GENRE_TYPES if t in lowered),
@@ -229,9 +231,57 @@ class JuilliardAdapter(Adapter):
         month, day = m.group(1), m.group(2)
         year = _season_year(month)
         try:
-            return dtparse.parse(f"{month} {day} {year} {time_text}")
+            return dtparse.parse(f"{month} {day} {year} {time_text}").replace(
+                tzinfo=NEW_YORK)
         except (ValueError, OverflowError):
             return None
+
+
+def _article_row(art, link, day: str | None) -> dict:
+    """One `article.event-performance-calendar` -> the row `_build` takes."""
+    # The link holds the title in a <span> plus a visually-hidden
+    # ", View Details" for screen readers; only the first span is the title.
+    title_el = link.find("span") or link
+    title = " ".join(title_el.get_text(" ", strip=True).split())
+    venue_el = art.select_one(".field--name-field-venue")
+    tags = [t.get_text(" ", strip=True) for t in
+            art.select(".field--name-field-event-tags .field__item")]
+    return {
+        "title": title,
+        # The listing appends its own filter state (?start_date_from=now&...);
+        # the event page is the path alone.
+        "url": link["href"].split("?", 1)[0],
+        "venue": venue_el.get_text(" ", strip=True) if venue_el else None,
+        "types": [t for t in tags if t],
+        "start": _start(art, day),
+    }
+
+
+def _start(art, day: str | None) -> datetime | None:
+    """New York start time of an article, or None if it shows none.
+
+    `<time datetime="2026-12-15T16:00:00Z">4:00PM</time>`: the attribute is
+    wall-clock time with a false "Z" (checked against the displayed text for
+    all 20 events on 2026-12-15's page 0), so the "Z" is dropped. Falls back
+    to the group's date plus the displayed text if the attribute is missing.
+    """
+    t = art.select_one(".field--name-field-event-start-date time")
+    if t is None:
+        return None
+    attr = (t.get("datetime") or "").strip()
+    if attr:
+        try:
+            naive = datetime.fromisoformat(attr.rstrip("Zz")).replace(tzinfo=None)
+            return naive.replace(tzinfo=NEW_YORK)
+        except ValueError:
+            pass
+    text = t.get_text(" ", strip=True)
+    if day and re.match(r"\d{1,2}:\d{2}\s*[AP]M$", text, re.I):
+        try:
+            return dtparse.parse(f"{day} {text}").replace(tzinfo=NEW_YORK)
+        except (ValueError, OverflowError):
+            return None
+    return None
 
 
 def _save_sample(html: str) -> None:

@@ -129,8 +129,11 @@ one-line config change plus tagging a source with it.
 
 The calendar's "Load More" button is JavaScript, but `?page=N` **does** work
 server-side, so the adapter paginates with plain HTTP — no headless browser
-needed. Each page covers roughly 2-3 weeks; `MAX_PAGES = 20` therefore
-reaches roughly a full season.
+needed. A page is 20 events. In December 2026 that was only 4-5 days, so
+`MAX_PAGES = 20` reaches about three months ahead, not a full season (the
+season lists 700+ performances). That cap is deliberate: more pages means
+more load on a site that has refused us before, and each weekly run moves
+the window forward anyway.
 
 **The committed fixture only covers pages 1-2 (Sep 2 - Oct 7).** That is a
 limit of how the snapshot was captured, not of the adapter: the live run
@@ -151,13 +154,34 @@ no `/event/` links (past the season's end, or not the calendar at all).
 **Diagnostics.** Each live run publishes `diagnostics.Juilliard` in
 `status.json`: per page, the HTTP status, final URL, size, `<title>`, and
 count of `/event/` links, plus why the loop stopped; then what the parser
-saw (date headings, event links, links with no date before them, undatable
-events, events tagged as streamed, events kept) and the first three event
-blocks as the regexes see them. A `0` can therefore be told apart from "no
-streams this month", "selectors don't match", and "not the calendar". Page 0
+saw (day groups, event articles, event links outside any article, events
+with no time, events tagged as streamed, events kept) and the first three
+events as parsed. A `0` can therefore be told apart from "no streams this
+month", "selectors don't match", and "not the calendar". Page 0
 is also saved as `debug/juilliard-page0.html` (gitignored), which the
 workflow uploads as the `debug-samples` artifact for 7 days, so the
 selectors can be checked against markup the runner actually got.
+
+**Selectors (rewritten 2026-12-18 from the 2026-12-15 run's page 0).** Each
+day is an `li.event-group` whose `h2.event-group-date` carries `data-date`
+(YYYY-MM-DD, year included); each event is an
+`article.event-performance-calendar` holding the title link
+(`.title-subtitle a`), `.field--name-field-venue`, the tag list
+(`.field--name-field-event-tags .field__item`) and a `<time>`. The first
+parser read only the title's wrapper div and so never saw venue, tags or
+time: on 2026-12-15 it kept 1 event out of 400, and only because
+"Livestreamed" was in that event's title. Page 0 alone had 12 events tagged
+Live Streaming.
+
+**Times are New York wall-clock, despite a "Z".** `<time
+datetime="2026-12-15T16:00:00Z">4:00PM</time>`: the attribute matched the
+displayed time for all 20 events checked, so the "Z" is false. The adapter
+drops it and attaches America/New_York, and normalize converts to Omaha
+time. Before this, Juilliard times were published an hour late.
+
+`tests/test_juilliard.py` pins all of this down using a *reconstructed*
+snippet in the same markup with invented events. The real page stays out of
+the repo, because it is Juilliard's to publish, not ours.
 
 There is no separate livestream feed — `juilliard.edu/live` is an
 information page whose own FAQ confirms streamed performances are listed in

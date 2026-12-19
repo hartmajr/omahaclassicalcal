@@ -80,6 +80,13 @@ NON_CLASSICAL_CATEGORIES = {
     # rescue a candlemaking class. Live data 2026-09-01 showed exactly that.
     "KVNO Arts Calendar": {"Workshop", "Crafts", "Education", "Lecture",
                            "Photography", "Art Gallery", "Animals"},
+    # Juilliard defaults to classical as a source, and its calendar carries
+    # its Drama and Dance divisions and its jazz program too. The adapter
+    # picks the category from the event's tags, musical genres first, so
+    # "Dance" or "Jazz" wins only when no classical tag is present (a dance
+    # piece tagged Orchestra stays "Orchestra"). Added 2026-12-18, when the
+    # rewritten parser first passed Juilliard's tags through.
+    "Juilliard": {"Drama", "Dance", "Jazz"},
 }
 # SOFT: non-classical unless a composer name appears (see module docstring).
 SOFT_NON_CLASSICAL_CATEGORIES = {

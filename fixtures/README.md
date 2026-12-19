@@ -93,8 +93,8 @@ same extraction via the API.
 Oct 7, 2026), with verbatim venues and performance-type tags. Seven carry
 the "Live Streaming" tag. Still a partial season, and deliberately marked so:
 pages 3+ could not be captured because the capture tooling collapsed
-`?page=3` onto `?page=1`. The live adapter has no such limit
-(MAX_PAGES=20, ~a full season) and will pick up the October streams. Verify
+`?page=3` onto `?page=1`. The live adapter paginates further (MAX_PAGES=20,
+about three months ahead) and parses the live HTML, not this JSON. Verify
 with `python main.py --only juilliard`.
 
 **lied_center.json** — The Lied's own calendar on UNL Events,

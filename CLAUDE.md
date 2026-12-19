@@ -17,6 +17,7 @@ python scripts/check_secrets.py            # before making the repo public
 python tests/test_robots.py
 python tests/test_classify.py
 python tests/test_keycheck.py
+python tests/test_juilliard.py
 ```
 
 Windows: use `py -m pip install -r requirements.txt` and `py main.py`.
@@ -124,6 +125,21 @@ though it does upsert fetched events into `events.db`.
   empty. The 11-16 pass was a one-off, not a change of policy, and the
   selectors are still untested against live HTML. Read the diagnostics
   again whenever a run does get through.
+  **2026-12-14 run (fired 12-15 08:24 UTC): all 20 pages 200, parser
+  rewritten.** The old parser kept 1 of 400 events. It read only the title's
+  wrapper div, so it never saw venue, tags or time, and the one event it kept
+  had "Livestreamed" in its title. Selectors were rewritten 2026-12-18
+  against that run's page 0 (`debug-samples` artifact): page 0 alone yields
+  12 streamed events. Juilliard's `<time datetime>` ends in a false "Z"; the
+  value is New York wall-clock, now localized properly (old times were an
+  hour late). Juilliard's Drama, Dance and Jazz categories are hard
+  non-classical. Details are in `docs/DEVELOPMENT.md` ("Juilliard
+  pagination"). Not yet confirmed on a live run, and the site is back to
+  403 most weeks. When one gets through, check `diagnostics.Juilliard.parse`:
+  `links_outside_articles` should be 0 and `online` should be tens, not 1.
+  Expect the Online tab to grow from ~1 to perhaps 100+ streamed events,
+  mostly student recitals. That is the design (`online_only`), but it has
+  never been seen at that volume.
 - **Lied Center: liedcenter.org is off limits; read from UNL Events since
   2026-11-10.** From 2026-10-26 every liedcenter.org URL, robots.txt
   included, answered our client with a Cloudflare 403 "Just a moment..."
@@ -199,7 +215,13 @@ though it does upsert fetched events into `events.db`.
   manual runs, 2026-11-03 and 2026-12-03, both around 02:00 UTC. Each time
   the next scheduled run read both sites normally (12-07: 1 + 10 events),
   so treat a single run like that as noise. Two runs in a row would be the
-  block.
+  block. A third, on the 2026-12-14 scheduled run (fired 12-15 08:24 UTC,
+  ~21h late): Orchestra Omaha non-JSON, LSO timed out. The 12-07 run before
+  it was clean, and on 12-18 both sites' robots.txt answered 200 to a
+  non-browser UA, so this is still noise. Nebraska Wind Symphony timed out
+  on the same run, its first failure; it is on a different host (Apache,
+  173.236.x), so this was more likely the runner's network that morning.
+  The prune guard held all three.
 - **Deploy**: done 2026-09-01 (see State above). Nothing left to configure;
   the daily schedule keeps it fresh.
 - **In Lincoln looks thin** (9 of 19 collected events classified classical).
