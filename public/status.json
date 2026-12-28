@@ -1,34 +1,34 @@
 {
- "generated": "2026-12-21T20:08:19.710650",
+ "generated": "2026-12-28T21:30:11.179165",
  "offline": false,
  "per_source": {
-  "UNO School of Music": 0,
+  "UNO School of Music": 9,
   "Omaha Conservatory of Music": 5,
   "Omaha Symphony": 39,
-  "Orchestra Omaha": 1,
+  "Orchestra Omaha": "ERROR: Expecting value: line 1 column 1 (char 0)",
   "Vesper Concerts": 7,
   "Opera Omaha": 9,
   "Nebraska Wind Symphony": 7,
   "Omaha Chamber Music Society": 7,
   "Gallery 1516": 0,
-  "UNL Glenn Korff School of Music": 1,
-  "Lincoln's Symphony Orchestra": 10,
+  "UNL Glenn Korff School of Music": "ERROR: timed out",
+  "Lincoln's Symphony Orchestra": 0,
   "Nebraska Chamber Players": 4,
-  "Lied Center for Performing Arts": 41,
+  "Lied Center for Performing Arts": "ERROR: timed out",
   "Lincoln Friends of Chamber Music": 4,
   "Juilliard": "ERROR: Juilliard: 403 for https://www.juilliard.edu/stage-beyond/performance/calendar. The site refused our identified bot. Check robots.txt (python scripts/check_robots.py); if it disallows this path, disable the source. If robots.txt permits it, this is likely bot protection -- ask the site for a sanctioned feed or permission. Do NOT disguise the User-Agent as a browser: evading a refusal is exactly what this project avoids."
  },
  "anthropic_key": {
   "status": "ok"
  },
- "collected": 135,
- "after_dedupe": 135,
+ "collected": 91,
+ "after_dedupe": 91,
  "by_channel": {
-  "In Omaha": 35,
+  "In Omaha": 42,
   "Online": 1,
   "In Lincoln": 16
  },
- "newly_seen": 0,
+ "newly_seen": 9,
  "pruned_cancelled": 0,
  "diagnostics": {
   "Juilliard": {
