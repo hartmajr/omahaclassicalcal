@@ -8,9 +8,13 @@ Glance" page lists every concert as a card:
     Friday, October 9, 2026, 7:30PM
     Saint Paul United Methodist Church
 
-Two structural wrinkles, both real in the current season:
+Structural wrinkles, all real in the current season:
   - "Organ Celebration" runs on TWO dates (Apr 30 & May 1).
   - "Deck the Halls" runs TWICE IN ONE DAY (2:00PM & 6:00PM).
+  - "The Story of the Nutcracker" gives each day its own line and its own
+    list of times, and NO YEAR ("Friday, February 26, 6:00pm"). The weekday
+    pins the year, as in gallery_1516.py; a yearless date whose weekday is
+    missing or fits no nearby year is skipped rather than guessed.
 So a card can yield several events, and the second case means dates alone
 don't disambiguate -- repeats are labelled with date *and* time.
 
@@ -26,11 +30,10 @@ against page source. The offline fixture holds the real captured season.
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from bs4 import BeautifulSoup
-from dateutil import parser as dtparse
 
 from adapters.base import Adapter
 from dateformat import fmt
@@ -38,13 +41,18 @@ from models import Event
 
 SEASON_URL = "https://lincolnsymphony.com/season-at-a-glance/"
 
+_WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
+             "Saturday", "Sunday"]
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"]
+
 # "Friday, October 9, 2026, 7:30PM" / "Sunday, December 6, 2026, 2:00PM & 6:00PM"
 # / "Friday, April 30 & Saturday, May 1, 2027, 7:30PM"
+# / "Saturday, February 27, 11:00am, 2:00pm, & 3:30pm"
 _DATE_RE = re.compile(
-    r"([A-Z][a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?", re.UNICODE)
+    rf"(?:\b({'|'.join(_WEEKDAYS)}),?\s+)?"
+    rf"\b({'|'.join(_MONTHS)})\s+(\d{{1,2}})(?!\d)(?:,\s*(\d{{4}}))?")
 _TIME_RE = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M\.?", re.IGNORECASE)
-_MONTHS = {"january","february","march","april","may","june","july",
-           "august","september","october","november","december"}
 
 
 class LincolnSymphonyAdapter(Adapter):
@@ -74,14 +82,14 @@ class LincolnSymphonyAdapter(Adapter):
             text = block.get_text("\n", strip=True)
             # The date/venue lines follow the heading inside the same card.
             after = text.split(title, 1)[-1]
-            line = " ".join(after.splitlines()[:3])
+            line = " ".join(self._schedule_lines(after.splitlines()))
             if not self._dates(line):
                 continue
             seen.add(title)
             link = heading.find("a") or block.find("a", href=True)
             venue = None
             for cand in after.splitlines():
-                if any(k in cand for k in ("Center", "Hall", "Church", "Theater")):
+                if any(k in cand for k in ("Center", "Hall", "Church", "Theater", "MusicBox")):
                     venue = cand.strip()
                     break
             events.extend(self._expand({
@@ -89,6 +97,19 @@ class LincolnSymphonyAdapter(Adapter):
                 "url": link["href"] if link and link.has_attr("href") else None,
             }))
         return events
+
+    @staticmethod
+    def _schedule_lines(lines: list[str]) -> list[str]:
+        """The first three lines, plus any unbroken run of date lines after.
+
+        A card can give each day its own line, so three is not always enough;
+        requiring the run to be unbroken keeps dates in later prose out.
+        """
+        n = min(3, len(lines))
+        while 0 < n < len(lines) and all(
+                _DATE_RE.match(line) for line in lines[n - 1:n + 1]):
+            n += 1
+        return lines[:n]
 
     def _expand(self, r: dict) -> list[Event]:
         starts = self._dates(r["date_text"])
@@ -113,26 +134,61 @@ class LincolnSymphonyAdapter(Adapter):
             ))
         return events
 
+    def _today(self) -> date:
+        return date.today()  # a method so tests can pin it
+
     def _dates(self, text: str) -> list[datetime]:
         """Expand a card's date line into every performance datetime."""
         if not text:
             return []
-        year_m = re.search(r"(20\d{2})", text)
-        year = year_m.group(1) if year_m else str(datetime.now().year)
-        days = [(m.group(1), m.group(2)) for m in _DATE_RE.finditer(text)
-                if m.group(1).lower() in _MONTHS]
-        times = _TIME_RE.findall(text)
-        if not days or not times:
+        dates = list(_DATE_RE.finditer(text))
+        times = list(_TIME_RE.finditer(text))
+        if not dates or not times:
             return []
-        out: list[datetime] = []
-        # One time for all dates (Apr 30 & May 1 @ 7:30) OR several times on
-        # one date (Dec 6 @ 2pm & 6pm). Both appear in the real season.
-        pairs = ([(d, t) for d in days for t in times] if len(days) == 1 or len(times) == 1
-                 else list(zip(days, times)))
-        for (month, day), (hour, minute, ampm) in pairs:
+        year_m = re.search(r"(20\d{2})", text)
+        card_year = int(year_m.group(1)) if year_m else None
+
+        # Times belong to the date(s) they follow: a date after a time starts
+        # a new group. "Apr 30 & May 1, 7:30" is one group of two dates; the
+        # Nutcracker card is three groups of one date each.
+        groups: list[tuple[list, list]] = []
+        if len(times) == 1:
+            groups.append((dates, times))
+        else:
+            for m in sorted(dates + times, key=lambda m: m.start()):
+                if m.re is _DATE_RE:
+                    if not groups or groups[-1][1]:
+                        groups.append(([], []))
+                    groups[-1][0].append(m)
+                elif groups:
+                    groups[-1][1].append(m)
+
+        out: set[datetime] = set()
+        for ds, ts in groups:
+            pairs = ([(d, t) for d in ds for t in ts]
+                     if len(ds) == 1 or len(ts) == 1 else zip(ds, ts))
+            for d, t in pairs:
+                day = self._day(d, card_year)
+                hour, minute = int(t.group(1)), int(t.group(2) or 0)
+                if day is None or not (1 <= hour <= 12 and minute < 60):
+                    continue
+                hour = hour % 12 + (12 if t.group(3).lower() == "p" else 0)
+                out.add(datetime(day.year, day.month, day.day, hour, minute))
+        return sorted(out)
+
+    def _day(self, m: re.Match, card_year: int | None) -> date | None:
+        """Resolve one date: its own year, else the card's, else the weekday's."""
+        weekday, month, dom, own_year = m.groups()
+        stated = int(own_year) if own_year else card_year
+        this_year = self._today().year
+        # Three consecutive years never repeat a weekday for a given date, so
+        # at most one of them fits.
+        years = [stated] if stated else [this_year - 1, this_year, this_year + 1]
+        for year in years:
             try:
-                out.append(dtparse.parse(
-                    f"{month} {day} {year} {hour}:{minute or '00'} {ampm.upper()}M"))
-            except (ValueError, OverflowError):
-                continue
-        return sorted(set(out))
+                d = date(year, _MONTHS.index(month) + 1, int(dom))
+            except ValueError:
+                continue  # Feb 29 in a non-leap year, or a typo
+            if stated or _WEEKDAYS[d.weekday()] == weekday:
+                return d
+        return None

@@ -18,6 +18,7 @@ python tests/test_robots.py
 python tests/test_classify.py
 python tests/test_keycheck.py
 python tests/test_juilliard.py
+python tests/test_lincoln_symphony.py
 ```
 
 Windows: use `py -m pip install -r requirements.txt` and `py main.py`.

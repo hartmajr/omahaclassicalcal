@@ -52,6 +52,9 @@ jobs:
       - name: Test Juilliard parser
         run: python tests/test_juilliard.py
 
+      - name: Test Lincoln's Symphony parser
+        run: python tests/test_lincoln_symphony.py
+
       - name: Preflight - robots.txt
         run: python scripts/check_robots.py
 
